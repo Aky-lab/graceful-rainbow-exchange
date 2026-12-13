@@ -10,7 +10,7 @@
 \title{\bfseries\color{ink} The cost of completing a rainbow forest to a graceful tree}
 \author{Akram Younso\\ \small Project director and contact person\\
 \small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
-\date{13 December 2026}
+\date{14 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -30,6 +30,8 @@ For $1\le k<N$,
 \end{theorem}
 The upper bound follows from growth of the set of colors reachable by exchanges. The lower bound forces losses separately at different scales. Section~\ref{extension} gives an application with prescribed new neighborhoods.
 
+Li \cite{li} removes cycles from rainbow maps to compare enumeration problems. Here the input is already a forest and can lack many lengths. We measure losses from that fixed forest in the worst case, with no averaging over maps. The broader labeling problem is surveyed in \cite{gallian}.
+
 \section{Rank of the available pairs}
 Allow a set $X$ of $b$ unavailable ranks, with $0\notin X$. For a nonempty length set $A\subseteq[1,N-1]$ put $a=|A|$, $d=\min A$. Write $G$ for all available pairs of lengths in $A$, including isolated vertices. Its rank $\rho$ is the number of available vertices minus the number of components.
 
@@ -43,8 +45,10 @@ The length-$d$ edges form disjoint paths before deletion. At least $N-d-2b$ surv
 \]
 In the second line the denominator in the residue count is at most $N/d$ (use zero as a lower bound if $a<b$), and $1-(a-b)/N$ is positive.
 
+For the second line rewrite the expression before subtracting one as $N-2b-d(1-(a-b)/N)$. Replacing $d$ by $N/2$ decreases this to $(N+a-5b)/2$. The loss of one allows for the residue of zero. Deletions can split a residue path but cannot identify nodes of different residues.
+
 \paragraph{Disconnection.}
-If $G$ is disconnected, then $a\le (N-1)/2+2b$. Indeed take the smallest available rank $x$ outside the component of zero. For $c\in A$ with $c\le x$, $x-c$ must be unavailable, costing at most $b$ choices. Discard also the at most $b$ lengths in $X$. The surviving elements of $[x+1,N-1]$ cannot differ by $x$, since $c,c+x$ give the path $0,c+x,x$. This interval splits into at most $x$ paths of step $x$, each contributing at most half its order rounded up, giving at most $(N-1-x+x)/2$ survivors.
+If $G$ is disconnected, then $a\le (N-1)/2+2b$. Indeed take the smallest available rank $x$ outside the component of zero. For $c\in A$ with $c\le x$, $x-c$ must be unavailable, costing at most $b$ choices. Discard also the at most $b$ lengths in $X$. The surviving elements of $[x+1,N-1]$ cannot differ by $x$, since $c,c+x$ give the path $0,c+x,x$. Indeed if both survived then $c+x$ is available and the two edges in the path have lengths $c+x$ and $c$, contradicting the choice of $x$. This interval splits into at most $x$ paths of step $x$, each contributing at most half its order rounded up, giving at most $(N-1-x+x)/2$ survivors.
 
 \section{Shortest augmentations}
 Let $D$ be any $N-b-1$ allowed lengths, and $F$ a rainbow forest using all but $j\ge1$ of them and no others. Protect $p$ edges of $F$. Start by marking the $j$ missing lengths. In each round examine all pairs of marked lengths. A pair joining distinct components is an exit. For each other pair mark for the next round all lengths of unprotected edges on its unique $F$-path, retaining prior marks. The forest stays fixed throughout the search.
@@ -55,7 +59,7 @@ If the current $a$ marks give no exit, $G$ is disconnected since $F$ is disconne
 \[
  a'\ge j+\rho-p\ge \min(2a,(N+a)/2)-3s .
 \]
-Here $j\ge1$ pays for the constant in the rank bound.
+Let $U$ be the union of the unique paths in the fixed forest for all candidate pairs. Each component of $G$ is connected in $U$, hence $|E(U)|\ge\rho$. All but at most $p$ of these edges mark distinct used lengths. The original $j$ missing marks are disjoint from them. For the second inequality $j\ge1$ pays for the constant and both $2b+p$ and $5b/2+p$ are at most $3s$. Protection means an edge can be traversed but cannot be chosen for removal.
 
 \paragraph{Unrestricted case.}
 Take $s=0$. If there is no exit then $a\le(N-1)/2$. Either $a'\ge2a$ or $a'\ge(N+a)/2>N/2$ and an exit is forced at the next search. Starting with $j$ marks, after at most $\lfloor\log_2(N/j)\rfloor$ rounds there is an exit, since $2^{\lfloor\log_2(N/j)\rfloor}j>N/2$. Apply this for $j=k,\ldots,1$. For $l=\lfloor\log_2(N/k)\rfloor$ the sum of the floors is
@@ -69,7 +73,7 @@ Suppose $N\ge54s$ and one missing length $d$ satisfies $N-d\ge N/4-2s$. The leng
 \[
  \min(N-25s,3N/4-17s/2)\ge N/2+2s.
 \]
-This forces an exit. If all missing lengths satisfy the hypothesis the bound of three deletions per augmentation persists until completion.
+The function $g(a)=\min(2a,(N+a)/2)-3s$ is increasing. At $N/4-4s$ its smaller branch gives $N/2-11s$. At this latter argument the two branches give the displayed pair. The first is at least $N/2+2s$ by $N\ge54s$ and the second already by $N\ge42s$. The disconnection bound is strictly smaller. This forces an exit. If all missing lengths satisfy the hypothesis the bound of three deletions per augmentation persists until completion.
 
 \section{Prescribed new neighborhoods}\label{extension}
 \begin{theorem}
@@ -92,7 +96,7 @@ At each cut $j=j_i=3k+5+6i\le N-1-6k$, $i\ge0$, replace the edges of deficits $j
 \[
  (t,Y+2\epsilon)\quad\text{and}\quad(j-2,j+5-2\epsilon).
 \]
-Their deficits are $j+\epsilon,j+1-\epsilon$. For $i<k$, $k<Y+2\epsilon\le18k+1$, avoiding $S$ by spacing. Otherwise $Y=j+6k$ and $\epsilon=0$. The second pair avoids $S$ and bridges just the break at $j+1$. Hence the nonskipped positions from $k$ onwards form one tree, joined by these bridges. The first pairs attach the initial $k$ positions and all skipped positions except the last $k$ as leaves. The result is a rainbow forest with exactly $k$ isolated vertices.
+Their deficits are $j+\epsilon,j+1-\epsilon$. For $i<k$, $k<Y+2\epsilon\le18k+1$, avoiding $S$ by spacing. Otherwise $Y=j+6k$ and $\epsilon=0$. The second pair avoids $S$ and bridges just the break at $j+1$. Removing consecutive edges of deficits $j,j+1$ isolates position $j+1$. The endpoints $j-2,j+5-2\epsilon$ lie in the two adjacent surviving runs because cuts are six apart. Contract each run. These second pairs form a path on the runs, and the first pairs have distinct pendant endpoints $t$ outside them. Hence the nonskipped positions from $k$ onwards form one tree, joined by these bridges. The first pairs attach the initial $k$ positions and all skipped positions except the last $k$ as leaves. The result is a rainbow forest with exactly $k$ isolated vertices.
 
 Fix $A\ge k-1$ and $B=2A+24k\le N-2$. In the forest restricted to deficits at most $B$, all positions through $2A+1$ lie in one component. Indeed the earliest of the final $k$ skips is at least $N-12k+1$, by the last cut bound $j_{\rm last}\ge N-6k-6$. Initial attachments end by $18k+1$ with deficits at most $9k$. A skipped position $u\le2A+1$ attaches at $u-1+12k$ with deficit $u-1+6k$. It remains to connect nonskipped positions from $k$ to $L=\max(18k+1,2A+12k)$. Each segment meeting this range joins the previous one by a bridge reaching at most four positions past its start. The path edges and bridges through $L+4\le B$ suffice.
 
@@ -101,9 +105,13 @@ Every edge of deficit $j\le A$ joins ranks $x,M-(j-x)$ with $0\le x\le j$, hence
 Iterate $A_0=k-1$, $A_{i+1}=2A_i+24k$ while $A_{i+1}\le N-2$. Since $A_i=(25k-1)2^i-24k$, there are at least $\log_2(N/k)-6$ disjoint bands. This proves the lower bound.
 
 \paragraph{Checks.}
-The accompanying program checked 282,068 rank inequalities, 120 lower-bound forests, 70 full augmentations to completion of such forests and 624 prescribed extensions. For $N=8100$ it also verified 17, 9 and 5 runs with disjoint recorded losses for $b=1,2,4$ respectively.
+The Python checker ranges over $2\le N\le11$, at most three holes away from zero and all nonempty length sets for the rank bound. For each $k=1,2,3,5,11,24$ it builds the lower examples at $40k+i$ for $0\le i<12$ and $2^j k+1$ for $6\le j\le13$. The accompanying program checked 282,068 rank inequalities, 120 lower-bound forests, 70 full augmentations to completion of such forests and 624 prescribed extensions. For $N=8100$ it also verified 17, 9 and 5 runs with disjoint recorded losses for $b=1,2,4$ respectively.
+\paragraph{Source and verification.} The \href{https://github.com/Aky-lab/graceful-rainbow-exchange/releases/tag/v1.1}{versioned release} contains the TeX source, PDF and local checks with reproduction instructions. These checks cover only the stated parts of the argument.
+
 \begin{thebibliography}{9}
 \bibitem{lawler} E. L. Lawler, \href{https://doi.org/10.1007/BF01681329}{Matroid intersection algorithms}, \emph{Mathematical Programming} 9 (1975), 31--56.
+\bibitem{li} S. Li, \emph{Rainbow maps and the number of graceful labelings of trees}, \href{https://arxiv.org/abs/2610.34877}{arXiv:2610.34877} (2026).
+\bibitem{gallian} J. A. Gallian, \href{https://doi.org/10.37236/27}{\emph{A Dynamic Survey of Graph Labeling}}, Electronic Journal of Combinatorics, DS6.
 \end{thebibliography}
 
 \paragraph{Contributions and research support.}
